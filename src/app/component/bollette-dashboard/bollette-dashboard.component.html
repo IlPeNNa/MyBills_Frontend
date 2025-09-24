@@ -1,0 +1,291 @@
+<!-- Nessun pop-up: il pagamento avviene su una pagina dedicata -->
+<div class="dashboard-container">
+  <!-- Navbar con toolbar -->
+  <nav class="dashboard-navbar">
+    <div class="navbar-left">
+      <img src="mybills.ico" alt="MyBills Logo" class="navbar-logo">
+      <span class="navbar-title">MyBills</span><br>
+      <span class="navbar-slogan">MyBills.com - Status del cliente</span>
+    </div>
+    <span class="header-spacer"></span>
+    <span class="username-display">Ciao, {{getUsername()}} !</span>
+    <button mat-icon-button color="accent" matTooltip="Logout" (click)="logout()" class="logout-navbar-btn">
+      <mat-icon style="font-size: 28px;">logout</mat-icon>
+    </button>
+  </nav>
+
+  <div class="dashboard-content">
+    <!-- Sidebar con menu navigazione -->
+    <mat-sidenav-container class="sidenav-container">
+      <mat-sidenav mode="side" opened class="sidenav">
+        <mat-nav-list>
+          <a mat-list-item [routerLink]="['/bollette']">
+            <mat-icon matListItemIcon>home</mat-icon>
+            <span matListItemTitle>Home</span>
+          </a>
+          <!--<a mat-list-item [routerLink]="['/bollette']">
+            <mat-icon matListItemIcon>receipt</mat-icon>
+            <span matListItemTitle>Bollette</span>
+          </a>-->
+
+          <a *ngIf="showHrFlow" mat-list-item [routerLink]="['/salary']">
+            <mat-icon matListItemIcon>business</mat-icon>
+            <span matListItemTitle>HRFlow</span>
+          </a>
+          
+          <a mat-list-item [routerLink]="['/statistiche']">
+            <mat-icon matListItemIcon>analytics</mat-icon>
+            <span matListItemTitle>Statistiche</span>
+          </a>
+          <a mat-list-item [routerLink]="['/offerte']">
+            <mat-icon matListItemIcon>local_offer</mat-icon>
+            <span matListItemTitle>Offerte</span>
+          </a>
+          <a mat-list-item [routerLink]="['/gamification']">
+            <mat-icon matListItemIcon>sports_esports</mat-icon>
+            <span matListItemTitle>Accedi e Vinci</span>
+          </a>
+
+        </mat-nav-list>
+      </mat-sidenav>
+
+      <mat-sidenav-content class="main-content">
+        <div class="content-grid">
+          <!-- Sezione grafici affiancati -->
+          <div class="charts-row">
+            <mat-card class="stats-card">
+              <mat-card-header>
+                <mat-card-title>STATUS</mat-card-title>
+              </mat-card-header>
+              <mat-card-content>
+                <div class="chart-container">
+                  <!-- Grafico a torta CSS dinamico -->
+                  <div class="pie-chart" [style.background]="getChartStyle()"></div>
+                  <!-- Legenda del grafico -->
+                  <div class="chart-legend">
+                    <div class="chart-item" style="color:#4CAF50;">Gas: {{statistiche.gas}}%</div>
+                    <div class="chart-item" style="color:#FF9800;">Luce: {{statistiche.luce}}%</div>
+                    <div class="chart-item" style="color:#2196F3;">WiFi: {{statistiche.wifi}}%</div>
+                    <div class="chart-item" style="color:#1976d2;">Acqua: {{statistiche.acqua}}%</div>
+                    <div class="chart-item" style="color:#8d6e63;">Rifiuti: {{statistiche.rifiuti}}%</div>
+                  </div>
+                </div>
+              </mat-card-content>
+            </mat-card>
+
+          </div>
+
+          <!-- Sezione ricerca offerte -->
+
+            <div class="offers-active-card">
+              <div class="offers-active-title">OFFERTE ATTIVE</div>
+              
+              <!-- Messaggio quando non ci sono offerte attive -->
+              <div *ngIf="getOfferteAttive().length === 0" class="no-active-offers">
+                <div class="no-offers-icon">✨</div>
+                <h3 class="no-offers-title">Nessuna offerta attiva al momento</h3>
+                <p class="no-offers-subtitle">Scopri le nostre offerte disponibili e inizia a risparmiare!</p>
+              </div>
+
+              <!-- Tabella offerte attive -->
+              <table *ngIf="getOfferteAttive().length > 0" class="offers-active-table">
+                <thead>
+                  <tr>
+                    <th>Tipo</th>
+                    <th>Prezzo Mensile</th>
+                    <th>Durata</th>
+                    <th>Scadenza</th>
+                    <th>Stato</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let offerta of getOfferteAttive()">
+                    <td>
+                      <ng-container *ngIf="offerta.tipo.toLowerCase() === 'gas'; else otherType">
+                        <span style="display:inline-block; vertical-align:middle; margin-right:6px; font-size:1.3em;">🔥</span>
+                      </ng-container>
+                      <ng-template #otherType>
+                        <span *ngIf="offerta.tipo.toLowerCase() === 'acqua'" style="display:inline-block; vertical-align:middle; margin-right:6px; font-size:1.3em;">💧</span>
+                        <span *ngIf="offerta.tipo.toLowerCase() === 'rifiuti'" style="display:inline-block; vertical-align:middle; margin-right:6px; font-size:1.3em;">🗑️</span>
+                        <span *ngIf="offerta.tipo === 'Luce'" style="display:inline-block; vertical-align:middle; margin-right:6px; font-size:1.3em;">💡</span>
+                        <mat-icon *ngIf="offerta.tipo === 'WiFi'" style="color:#2196F3; vertical-align:middle; margin-right:6px;">wifi</mat-icon>
+                      </ng-template>
+                      {{ offerta.tipo }}
+                    </td>
+                    <td>€{{ offerta.importo | number:'1.2-2' }}</td>
+                    <td>{{ offerta.durataMese }} mesi</td>
+                    <td>{{ offerta.dataFine | date:'dd/MM/yyyy' }}</td>
+                    <td>
+                      <button class="btn-attiva"
+                              [ngClass]="{'btn-attivata': getDataAttivazione(offerta), 'btn-hover-disattiva': getDataAttivazione(offerta) && hoveredOffertaId === offerta.idOfferta}"
+                              (click)="getDataAttivazione(offerta) ? annullaOfferta(offerta) : attivaOfferta(offerta)"
+                              (mouseenter)="onButtonHover(offerta.idOfferta)"
+                              (mouseleave)="onButtonLeave()">
+                        {{ getButtonText(offerta) }}
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <button class="offers-active-link" (click)="vaiAlleOfferte()" style="border:none; background:#19d219; color:#fff; padding:10px 22px; border-radius:8px; font-size:1.1rem; font-weight:600; cursor:pointer; transition:background 0.2s;">
+                Vedi tutte le offerte disponibili per te
+              </button>
+            </div>
+
+          <!-- Sezione filtri -->
+          <mat-card class="filters-card">
+            <mat-card-header>
+              <mat-card-title>Filtri</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="filters-row">
+                <mat-form-field appearance="outline">
+                  <mat-label>Da</mat-label>
+                  <input matInput [matDatepicker]="pickerDa" [(ngModel)]="filtroDataDa">
+                  <mat-datepicker-toggle matIconSuffix [for]="pickerDa"></mat-datepicker-toggle>
+                  <mat-datepicker #pickerDa></mat-datepicker>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>A</mat-label>
+                  <input matInput [matDatepicker]="pickerA" [(ngModel)]="filtroDataA">
+                  <mat-datepicker-toggle matIconSuffix [for]="pickerA"></mat-datepicker-toggle>
+                  <mat-datepicker #pickerA></mat-datepicker>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Tipo</mat-label>
+                  <mat-select [(ngModel)]="filtroTipo">
+                    <mat-option value="">Tutti</mat-option>
+                    <mat-option value="Gas">Gas</mat-option>
+                    <mat-option value="Luce">Luce</mat-option>
+                    <mat-option value="WiFi">WiFi</mat-option>
+                    <mat-option value="Acqua">Acqua</mat-option>
+                    <mat-option value="Rifiuti">Rifiuti</mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Stato</mat-label>
+                  <mat-select [(ngModel)]="filtroPagato">
+                    <mat-option [value]="null">Tutti</mat-option>
+                    <mat-option [value]="true">Pagato</mat-option>
+                    <mat-option [value]="false">Da pagare</mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <button mat-raised-button color="warn" (click)="clearFiltri()">
+                  <mat-icon>clear</mat-icon>
+                  Pulisci filtri
+                </button>
+              </div>
+            </mat-card-content>
+          </mat-card>
+
+          <!-- Tabella bollette -->
+          <mat-card class="table-card">
+            <mat-card-header>
+              <mat-card-title>Fatture da pagare</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <table mat-table [dataSource]="bolletteFiltrate" class="bollette-table">
+                <!-- Colonna ID Bolletta -->
+                <ng-container matColumnDef="idBolletta">
+                  <th mat-header-cell *matHeaderCellDef>ID Bolletta</th>
+                  <td mat-cell *matCellDef="let bolletta">{{bolletta.idBolletta}}</td>
+                </ng-container>
+
+                <!-- Colonna Importo -->
+                <ng-container matColumnDef="importo">
+                  <th mat-header-cell *matHeaderCellDef>Importo</th>
+                  <td mat-cell *matCellDef="let bolletta">€{{bolletta.importo | number:'1.2-2'}}</td>
+                </ng-container>
+
+                <!-- Colonna Tipologia -->
+                <ng-container matColumnDef="tipologia">
+                  <th mat-header-cell *matHeaderCellDef>Tipologia</th>
+                  <td mat-cell *matCellDef="let bolletta">
+                    <ng-container *ngIf="bolletta.tipologia?.toLowerCase() === 'acqua'; else iconaNormale">
+                      <span style="font-size:1.3em;vertical-align:middle;margin-right:6px;">💧</span>
+                    </ng-container>
+                    <ng-template #iconaNormale>
+                      <mat-icon [class]="'icon-' + bolletta.tipologia?.toLowerCase()" [ngStyle]="bolletta.tipologia?.toLowerCase() === 'acqua' ? {'color': '#1976d2'} : {}">
+                        {{getTipoIcon(bolletta.tipologia)}}
+                      </mat-icon>
+                    </ng-template>
+                    {{bolletta.tipologia}}
+                  </td>
+                </ng-container>
+
+                <!-- Colonna Scadenza -->
+                <ng-container matColumnDef="scadenza">
+                  <th mat-header-cell *matHeaderCellDef>Scadenza</th>
+                  <td mat-cell *matCellDef="let bolletta" 
+                      [class.scaduta]="isScaduta(bolletta)">
+                    {{bolletta.scadenza | date:'dd/MM/yyyy'}}
+                  </td>
+                </ng-container>
+
+                <!-- Colonna Data Pagamento -->
+                <ng-container matColumnDef="dataPagamento">
+                  <th mat-header-cell *matHeaderCellDef>Data Pagamento</th>
+                  <td mat-cell *matCellDef="let bolletta">
+                    <span *ngIf="bolletta.dataPagamento; else noPagamento">
+                      {{bolletta.dataPagamento | date:'dd/MM/yyyy'}}
+                    </span>
+                    <ng-template #noPagamento>
+                      <span class="non-pagato">Non pagato</span>
+                    </ng-template>
+                  </td>
+                </ng-container>
+
+                <!-- Colonna Azioni -->
+                <ng-container matColumnDef="actions">
+                  <th mat-header-cell *matHeaderCellDef>Azioni</th>
+                  <td mat-cell *matCellDef="let bolletta">
+                    <button *ngIf="!bolletta.pagato" mat-icon-button matTooltip="Effettua pagamento" (click)="apriPagamentoPopup(bolletta)">
+                      <mat-icon color="primary">payment</mat-icon>
+                    </button>
+
+
+<!-- Popup pagamento -->
+<app-pagamento-popup
+  [bolletta]="bollettaSelezionata"
+  (pagamentoEffettuato)="onPagamentoEffettuato($event)"
+  (chiudi)="onChiudiPopup()">
+</app-pagamento-popup>
+                    <span *ngIf="bolletta.pagato" class="pagato-label">
+                      Pagato il {{bolletta.dataPagamento | date:'dd/MM/yyyy'}}
+                    </span>
+                  </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+              </table>
+            </mat-card-content>
+          </mat-card>
+
+          <!-- Sezione storico pagamenti -->
+          <mat-card class="history-card">
+            <mat-card-header>
+              <mat-card-title>Storico recente</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <ul class="history-list">
+                <li *ngFor="let bolletta of bollette | slice:0:3">
+                  <span *ngIf="bolletta.pagato">
+                    - Bolletta {{bolletta.tipo}} pagata il {{bolletta.dataPagamento | date:'dd/MM/yyyy'}}
+                  </span>
+                  <span *ngIf="!bolletta.pagato" class="da-pagare">
+                    - Bolletta {{bolletta.tipo}} da pagare entro il {{bolletta.scadenza | date:'dd/MM/yyyy'}}
+                  </span>
+                </li>
+              </ul>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </mat-sidenav-content>
+    </mat-sidenav-container>
+  </div>
+</div>

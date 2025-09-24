@@ -1,0 +1,140 @@
+<div class="gamification-container">
+  <!-- Navbar con toolbar -->
+  <nav class="gamification-navbar">
+    <div class="navbar-left">
+      <img src="mybills.ico" alt="MyBills Logo" class="navbar-logo">
+      <span class="navbar-title">MyBills</span><br>
+      <span class="navbar-slogan">Trasforma le tue bollette in un gioco</span>
+    </div>
+    <span class="header-spacer"></span>
+    <span class="username-display">Ciao, {{getUsername()}} !</span>
+    <button mat-icon-button color="accent" matTooltip="Logout" (click)="logout()" class="logout-navbar-btn">
+      <mat-icon style="font-size: 28px;">logout</mat-icon>
+    </button>
+  </nav>
+
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav mode="side" opened class="sidenav">
+    <mat-nav-list>
+      <a mat-list-item [routerLink]="['/bollette']">
+        <mat-icon matListItemIcon>home</mat-icon>
+        <span matListItemTitle>Home</span>
+      </a>
+      <a *ngIf="showHrFlow" mat-list-item [routerLink]="['/salary']">
+        <mat-icon matListItemIcon>business</mat-icon>
+        <span matListItemTitle>HRFlow</span>
+      </a>
+      <a mat-list-item [routerLink]="['/statistiche']">
+        <mat-icon matListItemIcon>analytics</mat-icon>
+        <span matListItemTitle>Statistiche</span>
+      </a>
+      <a mat-list-item [routerLink]="['/offerte']">
+        <mat-icon matListItemIcon>local_offer</mat-icon>
+        <span matListItemTitle>Offerte</span>
+      </a>
+      <a mat-list-item [routerLink]="['/gamification']">
+        <mat-icon matListItemIcon>sports_esports</mat-icon>
+        <span matListItemTitle>Accedi e Vinci</span>
+      </a>
+
+    </mat-nav-list>
+  </mat-sidenav>
+  <div class="gamification-flex">
+    <div class="gamification-card modern-progress-card">
+      <div class="progress-header">
+        <h2 class="progress-title">I miei progressi</h2>
+        <div class="level-badge">
+          <span class="level-number">{{ livello }}</span>
+          <span class="level-text">LEVEL</span>
+        </div>
+      </div>
+      
+      <div class="stats-grid">
+        <div class="stat-item punti-stat">
+          <div class="stat-icon">
+            <mat-icon>star</mat-icon>
+          </div>
+          <div class="stat-content">
+            <div class="stat-value">{{ punti }}</div>
+            <div class="stat-label">Punti Totali</div>
+          </div>
+        </div>
+        
+        <div class="stat-item sconto-stat">
+          <div class="stat-icon sconto-icon">
+            <mat-icon>local_offer</mat-icon>
+          </div>
+          <div class="stat-content">
+            <div class="stat-value">{{ sconto }}%</div>
+            <div class="stat-label">Sconto Attuale</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-section">
+        <div class="progress-header-info">
+          <span class="progress-label">Progresso verso livello {{ livello + 1 }}</span>
+          <span class="progress-numbers">{{ getPuntiNelLivelloCorrente() }}/{{ getPuntiTotaliLivelloCorrente() }} punti</span>
+        </div>
+        <div class="modern-progress-bar">
+          <div class="modern-progress" [style.width]="percentualeCompletamento + '%'">
+            <div class="progress-glow"></div>
+          </div>
+        </div>
+        <div class="progress-footer">
+          <small>{{ getPuntiPerProssimoLivello() }} punti al prossimo livello</small>
+        </div>
+      </div>
+      <!-- CLASSIFICA UTENTI SOTTO LA CARD -->
+      <div class="classifica-container">
+        <h2 style="margin-top: 16px; text-align:center;">Classifica utenti</h2>
+        <table class="classifica-table">
+          <thead>
+            <tr>
+              <th>Posizione</th>
+              <th>Nome</th>
+              <th>Cognome</th>
+              <th>Punti</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let utente of classifica; let i = index" [ngClass]="{'primo': i === 0, 'secondo': i === 1, 'terzo': i === 2}">
+              <td>
+                <ng-container [ngSwitch]="i">
+                  <span *ngSwitchCase="0" class="medaglia medaglia-oro" title="Oro">🥇</span>
+                  <span *ngSwitchCase="1" class="medaglia medaglia-argento" title="Argento">🥈</span>
+                  <span *ngSwitchCase="2" class="medaglia medaglia-bronzo" title="Bronzo">🥉</span>
+                  <span *ngSwitchDefault>{{ i + 1 }}</span>
+                </ng-container>
+              </td>
+              <td>{{ utente.nome }}</td>
+              <td>{{ utente.cognome }}</td>
+              <td>{{ utente.punti }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="gamification-description">
+      <div class="gamification-title-row header-blu">
+        <span class="material-icons gamification-title-icon">sports_esports</span>
+        <h1 class="gamification-title">Accedi e vinci</h1>
+      </div>
+      <div class="gamification-text">
+        Trasforma la gestione delle bollette in un’esperienza più coinvolgente e motivante.
+        Pagare puntualmente, ridurre i consumi o effettuare accessi giornalieri
+        ti permette di guadagnare punti, salire di livello e avere diritto a sconti esclusivi.<br><br>
+        <!--<span>
+          🔹 <b>Badge:</b> Riconoscimenti per i tuoi traguardi (es. puntualità, risparmio, accessi)
+        </span><br>-->
+        <span>
+          🔹 <b>Punti MyBills:</b> Accumulabili e visibili nel tuo profilo
+        </span><br>
+        <span>
+          🔹 <b>Livelli utente:</b> Più punti ottieni, più sali di livello e sblocchi vantaggi
+        </span>
+      </div>
+    </div>
+  </div>
+</mat-sidenav-container>
+</div>

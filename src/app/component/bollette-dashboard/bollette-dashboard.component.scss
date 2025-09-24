@@ -1,0 +1,631 @@
+.acqua-color {
+  background-color: #1976d2;
+}
+.rifiuti-color {
+  background-color: #8d6e63;
+}
+/* Allineamento grafici affiancati */
+.charts-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 32px;
+  margin-bottom: 32px;
+}
+.charts-row .stats-card,
+.charts-row .line-chart-card {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.gamification-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-navbar {
+  width: 100%;
+  background: linear-gradient(90deg, #1976d2 0%, #43a047 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 32px;
+  height: 64px;
+  box-shadow: 0 2px 8px rgba(25, 118, 210, 0.08);
+  font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+  gap: 32px;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.navbar-title {
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #fff;
+}
+
+.navbar-slogan {
+  font-size: 1.4rem;
+  font-weight: 600;
+  background: linear-gradient(90deg, #1976d2 30%, #43a047 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 8px #1976d233, 0 1px 0 #fff;
+  padding: 2px 10px;
+  border-radius: 6px;
+  transition: box-shadow 0.2s, background 0.2s, transform 0.18s;
+  display: inline-block;
+  box-shadow: 0 2px 12px #1976d244;
+  background: linear-gradient(90deg, #205eb6 0%, #71a3d4 60%, #205eb6 100%);
+  transform: scale(1.04);
+  font-style: italic;
+}
+
+.navbar-logo {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(100%);
+}
+
+.header-spacer {
+  flex: 1 1 auto;
+}
+
+.username-display {
+  margin-right: 15px;
+  font-size: 1.2em;
+  opacity: 0.9;
+  font-weight: bold;
+  font-style: italic;
+  color: white;
+  text-shadow:
+    -1px -2px 0 #000000,
+     1px -2px 0 #000000,
+    -1px  2px 0 #000000,
+     1px  2px 0 #000000,
+    0px  2px 0 #000000,
+    1px  0px 0 #000000,
+    0px -2px 0 #000000,
+    -1px  0px 0 #000000;
+}
+
+.logout-navbar-btn {
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 12px 0 rgba(25, 118, 210, 0.18), 0 0 0 0 #43a047;
+  transition: box-shadow 0.25s, transform 0.18s;
+  border: 2px solid #024d99;
+  padding: 2px;
+  width: 40px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logout-navbar-btn:hover {
+  box-shadow: 0 0px 12px 0 #babdba99, 0 0 100px 5px #f3f5f7cc;
+  transform: scale(1.12) rotate(-8deg);
+  border-color: #43a047;
+}
+
+.logout-navbar-btn .mat-icon {
+  background: linear-gradient(135deg, #1976d3 40%, #43a047 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 24px !important;
+  transition: filter 0.2s;
+  filter: drop-shadow(0 1px 2px #1976d2aa);
+}
+
+.logout-navbar-btn:hover .mat-icon {
+  filter: drop-shadow(0 2px 8px #43a047cc);
+}
+
+.dashboard-content {
+  height: calc(100vh - 64px);
+}
+
+.sidenav-container {
+  height: 100%;
+}
+
+.sidenav {
+  width: 250px;
+  background-color: #f5f5f5;
+}
+
+.main-content {
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto auto;
+  gap: 20px;
+  max-width: 1400px;
+}
+
+.stats-card {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.offers-card {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.filters-card {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+.table-card {
+  grid-column: 1 / -1;
+  grid-row: 3;
+}
+
+.history-card {
+  grid-column: 1 / -1;
+  grid-row: 4;
+}
+
+/* Chart styles */
+.chart-container {
+  padding: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Grafico a torta CSS */
+.pie-chart {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  position: relative;
+  background: conic-gradient(
+    #ff6b35 0deg 144deg,      /* Gas: 40% = 144deg */
+    #f7931e 144deg 270deg,    /* Luce: 35% = 126deg */
+    #4caf50 270deg 360deg     /* WiFi: 25% = 90deg */
+  );
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+.pie-chart::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 80px;
+  height: 80px;
+  background: white;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.pie-chart::after {
+  content: 'Status';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 11px;
+  font-weight: bold;
+  color: #333;
+  z-index: 1;
+  text-align: center;
+  line-height: 1.2;
+  white-space: pre;
+}
+
+/* Effetto hover sul grafico */
+.pie-chart:hover {
+  transform: scale(1.05);
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+/* Versione 3D del grafico */
+.pie-chart-3d {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  position: relative;
+  background: conic-gradient(
+    from 0deg,
+    #ff6b35 0deg 144deg,
+    #f7931e 144deg 270deg,
+    #4caf50 270deg 360deg
+  );
+  box-shadow: 
+    0 8px 16px rgba(0,0,0,0.2),
+    inset 0 2px 4px rgba(255,255,255,0.3);
+  border: 3px solid rgba(255,255,255,0.8);
+}
+
+/* Legenda del grafico */
+.chart-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.chart-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.chart-color {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.gas-color {
+.gas-color {
+  background-color: #4CAF50;
+}
+.luce-color {
+  background-color: #FF9800;
+}
+.wifi-color {
+  background-color: #2196F3;
+}
+}
+
+/* Versione alternativa con animazione */
+.pie-chart-animated {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  position: relative;
+  background: conic-gradient(
+    from 0deg,
+    #ff6b35 0deg 144deg,
+    #f7931e 144deg 270deg,
+    #4caf50 270deg 360deg
+  );
+  animation: rotateChart 2s ease-in-out;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+@keyframes rotateChart {
+  from {
+    transform: rotate(0deg);
+    background: conic-gradient(
+      from 0deg,
+      #ddd 0deg 360deg
+    );
+  }
+  to {
+    transform: rotate(0deg);
+    background: conic-gradient(
+      from 0deg,
+      #ff6b35 0deg 144deg,
+      #f7931e 144deg 270deg,
+      #4caf50 270deg 360deg
+    );
+  }
+}
+
+/* Filters styles */
+.filters-row {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.filters-row mat-form-field {
+  min-width: 150px;
+}
+
+/* Table styles */
+.bollette-table {
+  width: 100%;
+}
+
+.bollette-table th {
+  background-color: #e3f2fd;
+  color: #1976d2;
+  font-weight: 600;
+  font-size: 1.05rem;
+  border: none;
+}
+
+.bollette-table tr {
+  transition: box-shadow 0.2s, background 0.2s;
+}
+.bollette-table tr:hover td {
+  box-shadow: 0 2px 8px rgba(33,150,243,0.10);
+  background: #e3f2fd;
+}
+
+.scaduta {
+  color: #f44336;
+  font-weight: bold;
+}
+
+/* Offerte attive card */
+.offers-active-card {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.10);
+  padding: 32px 28px 24px 28px;
+  margin-bottom: 32px;
+  max-width: 600px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.offers-active-title {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+  color: #222;
+}
+
+.offers-active-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 12px;
+}
+.offers-active-table th {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #222;
+  padding-bottom: 8px;
+}
+.offers-active-table td {
+  font-size: 1rem;
+  padding: 10px 8px;
+  background: #f8f8f8;
+  border-radius: 8px;
+  color: #333;
+}
+
+.offers-active-status {
+  display: inline-flex;
+  align-items: center;
+  background: #19d219;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  padding: 6px 18px;
+  box-shadow: 0 2px 8px rgba(25,210,25,0.10);
+  transition: background 0.2s;
+  border: none;
+  cursor: pointer;
+}
+.offers-active-status:hover {
+  background: #13b013;
+}
+.offers-active-status svg {
+  margin-right: 8px;
+  font-size: 1.2em;
+}
+
+.offers-active-link {
+  display: inline-block;
+  margin-top: 18px;
+  font-size: 1.1rem;
+  color: #19d219;
+  text-decoration: underline;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.offers-active-link:hover {
+  color: #13b013;
+}
+
+/* Messaggio nessuna offerta attiva */
+.no-active-offers {
+  text-align: center;
+  padding: 48px 24px;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border-radius: 16px;
+  border: 2px dashed #cbd5e1;
+  margin: 24px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.no-active-offers::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #1976d2 0%, #43a047 100%);
+  border-radius: 16px 16px 0 0;
+}
+
+.no-offers-icon {
+  font-size: 3.5rem;
+  margin-bottom: 16px;
+  animation: sparkle 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes sparkle {
+  0% { transform: scale(1) rotate(0deg); }
+  100% { transform: scale(1.1) rotate(5deg); }
+}
+
+.no-offers-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #334155;
+  margin: 0 0 12px 0;
+  background: linear-gradient(135deg, #1976d2 0%, #43a047 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.no-offers-subtitle {
+  font-size: 1.1rem;
+  color: #64748b;
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.pagato-label {
+  color: #4caf50;
+  font-size: 12px;
+  font-style: italic;
+}
+
+.da-pagare {
+  color: orange;
+}
+
+/* Icon styles */
+.icon-gas {
+  color: #ff6b35;
+}
+
+.icon-luce {
+  color: #f7931e;
+}
+
+.icon-wifi {
+  color: #4caf50;
+}
+
+/* History styles */
+.history-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.history-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.history-list li:last-child {
+  border-bottom: none;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .stats-card, .offers-card {
+    grid-column: 1;
+  }
+  
+  .filters-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .filters-row mat-form-field {
+    min-width: auto;
+  }
+}
+
+/* Stili per la data di pagamento */
+.non-pagato {
+  color: #f44336;
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* Stili per le tipologie */
+.icon-gas {
+  color: #4CAF50;
+  margin-right: 8px;
+}
+
+.icon-luce {
+  color: #FF9800;
+  margin-right: 8px;
+}
+
+.icon-wifi {
+  color: #2196F3;
+  margin-right: 8px;
+}
+
+/* Stili per i bottoni Attiva/Annulla */
+.btn-attiva {
+  background: linear-gradient(90deg, #1976d2 0%, #43a047 100%);
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 7px 18px;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px #1976d233;
+  transition: background 0.18s, transform 0.15s, box-shadow 0.18s;
+}
+
+.btn-attiva:hover {
+  background: linear-gradient(90deg, #43a047 0%, #1976d2 100%);
+  transform: scale(1.04);
+  box-shadow: 0 4px 16px #43a04722;
+}
+
+.btn-annulla {
+  background: linear-gradient(90deg, #f44336 0%, #ff9800 100%);
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 7px 18px;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px #f4433633;
+  transition: background 0.18s, transform 0.15s, box-shadow 0.18s;
+}
+
+.btn-annulla:hover {
+  background: linear-gradient(90deg, #ff9800 0%, #f44336 100%);
+  transform: scale(1.04);
+  box-shadow: 0 4px 16px #f4433622;
+}
+
+/* Stile per pulsante "Attivata" */
+.btn-attiva.btn-attivata {
+  background: linear-gradient(90deg, #4caf50 0%, #81c784 100%);
+  cursor: pointer;
+  box-shadow: 0 2px 8px #4caf5033;
+}
+
+/* Stile per hover su pulsante attivata (mostra "Disattiva") */
+.btn-attiva.btn-hover-disattiva {
+  background: linear-gradient(90deg, #f44336 0%, #ff5722 100%);
+  transform: scale(1.04);
+  box-shadow: 0 4px 16px #f4433622;
+}

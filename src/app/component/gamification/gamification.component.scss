@@ -1,0 +1,614 @@
+/* Gamification navbar stile gradient come auth */
+.gamification-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.gamification-navbar {
+  width: 100vw;
+  left: 0;
+  top: 0;
+  position: fixed;
+  z-index: 1100;
+  background: linear-gradient(90deg, #1976d2 0%, #43a047 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 32px;
+  height: 64px;
+  box-shadow: 0 2px 8px rgba(25, 118, 210, 0.08);
+  font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+  gap: 32px;
+}
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.navbar-logo {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(100%);
+}
+.navbar-title {
+  font-size: 1.5rem;
+  font-weight: 650;
+  letter-spacing: 1px;
+  color: #fff;
+}
+
+.navbar-slogan {
+  font-size: 1.3rem;
+  font-weight: 600;
+  background: linear-gradient(90deg, #1976d2 30%, #43a047 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 8px #1976d233, 0 1px 0 #fff;
+  padding: 2px 10px;
+  border-radius: 6px;
+  transition: box-shadow 0.2s, background 0.2s, transform 0.18s;
+  display: inline-block;
+  box-shadow: 0 4px 16px #43a04744;
+  background: linear-gradient(90deg, #43a047 0%, #1976d2 100%);
+  transform: scale(1.04);
+  font-style: italic;
+}
+
+.header-spacer {
+  flex: 1 1 auto;
+}
+
+/* Spazio per il contenuto sotto la navbar fissa */
+.sidenav-container {
+  margin-top: 64px;
+}
+/* Logout button in navbar top right */
+.logout-navbar-btn {
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 12px 0 rgba(25, 118, 210, 0.18), 0 0 0 0 #43a047;
+  transition: box-shadow 0.25s, transform 0.18s;
+  border: 2px solid #024d99;
+  padding: 2px;
+  width: 40px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logout-navbar-btn:hover {
+  box-shadow: 0 0px 12px 0 #babdba99, 0 0 100px 5px #f3f5f7cc;
+  transform: scale(1.12) rotate(-8deg);
+  border-color: #43a047;
+}
+.logout-navbar-btn .mat-icon {
+  background: linear-gradient(135deg, #1976d3 40%, #43a047 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 24px !important;
+  transition: filter 0.2s;
+  filter: drop-shadow(0 1px 2px #1976d2aa);
+}
+.logout-navbar-btn:hover .mat-icon {
+  filter: drop-shadow(0 2px 8px #43a047cc);
+}
+
+.username-display {
+  margin-right: 15px;
+  font-size: 1.2em;
+  opacity: 0.9;
+  font-weight: bold;
+  font-style: italic;
+  color: white;
+  text-shadow:
+    -1px -2px 0 #000000,
+     1px -2px 0 #000000,
+    -1px  2px 0 #000000,
+     1px  2px 0 #000000,
+    0px  2px 0 #000000,
+    1px  0px 0 #000000,
+    0px -2px 0 #000000,
+    -1px  0px 0 #000000;
+}
+
+/* Fix per Material Symbols Outlined */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 2.2em;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  direction: ltr;
+  font-feature-settings: 'liga';
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+.gamification-flex {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  margin-top: 50px;
+}
+.gamification-description {
+  max-width: 500px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.gamification-title-row {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.gamification-title {
+  margin: 0 auto;
+  font-size: 2em;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.gamification-text {
+  text-align: justify;
+  margin-top: 10px;
+  width: 100%;
+}
+.sidenav-container {
+  height: 100%;
+}
+.sidenav {
+  width: 250px;
+  background-color: #f5f5f5;
+}
+@media (max-width: 900px) {
+  .gamification-flex {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+  .gamification-description, .gamification-card {
+    max-width: 100%;
+    min-width: 0;
+    padding: 16px;
+    box-sizing: border-box;
+  }
+  .gamification-text {
+    margin: 0;
+  }
+}
+.gamification-card {
+  flex: 1 1 340px;
+  max-width: 400px;
+  min-width: 280px;
+  margin-left: 0;
+}
+@media (max-width: 900px) {
+  .gamification-flex {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+  .gamification-description, .gamification-card {
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+.gamification-card {
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.12);
+  padding: 32px 24px;
+  max-width: 400px;
+  margin-left: 50px;
+}
+.livello-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.punti {
+  display: flex;
+  align-items: center;
+  font-size: 1.2em;
+}
+.star {
+  color: #2196F3;
+  margin-right: 4px;
+}
+.progress-bar {
+  background: #e0e0e0;
+  border-radius: 8px;
+  height: 8px;
+  margin: 12px 0 20px 0;
+  width: 100%;
+  overflow: hidden;
+}
+.progress {
+  background: #2196F3;
+  height: 100%;
+  border-radius: 8px;
+  transition: width 0.4s;
+}
+.progress-info {
+  text-align: center;
+  margin-bottom: 16px;
+}
+.progress-info small {
+  color: #666;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* Stili moderni per la card progressi */
+.modern-progress-card {
+  background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid rgba(59, 130, 246, 0.1);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.05);
+  border-radius: 20px;
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.progress-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1e293b;
+  background: linear-gradient(135deg, #1976d2 0%, #43a047 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.level-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(135deg, #1976d2 0%, #43a047 100%);
+  color: white;
+  padding: 12px 16px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(25, 118, 210, 0.3);
+  position: relative;
+}
+
+.level-number {
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.level-text {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  opacity: 0.9;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 16px;
+  border: 1px solid rgba(59, 130, 246, 0.1);
+  transition: all 0.3s ease;
+}
+
+.stat-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.stat-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.stat-icon mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.sconto-icon {
+  background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.stat-content {
+  flex: 1;
+}
+
+.stat-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: #64748b;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.progress-section {
+  background: rgba(255, 255, 255, 0.5);
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(59, 130, 246, 0.1);
+}
+
+.progress-header-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.progress-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.progress-numbers {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #1976d2;
+  background: rgba(25, 118, 210, 0.1);
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+
+.modern-progress-bar {
+  background: #e2e8f0;
+  border-radius: 10px;
+  height: 12px;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.modern-progress {
+  background: linear-gradient(90deg, #1976d2 0%, #43a047 100%);
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.3) 50%, transparent 100%);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.progress-footer {
+  text-align: center;
+  margin-top: 12px;
+}
+
+.progress-footer small {
+  color: #64748b;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.badge-row {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+.badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.badge-icon-bg {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.badge-nome {
+  font-size: 1.1em;
+  text-align: center;
+  font-weight: 500;
+  margin-top: 6px;
+  color: #222;
+}
+.sfide-list {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 20px;
+}
+.sfide-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1em;
+  margin-bottom: 4px;
+}
+.premio-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1em;
+  margin-top: 12px;
+}
+.pie-chart::after {
+  content: 'Status';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 11px;
+  font-weight: bold;
+  color: #333;
+  z-index: 1;
+  text-align: center;
+  line-height: 1.2;
+  white-space: pre;
+}
+.header-blu {
+  background: linear-gradient(90deg, #1976d2 0%, #2196f3 100%);
+  color: #fff;
+  padding: 18px 24px 18px 24px;
+  border-radius: 16px 16px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 2px 8px rgba(33,150,243,0.10);
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+.header-blu .gamification-title {
+  color: #fff;
+  margin: 0;
+}
+.header-blu .gamification-title-icon {
+  color: #fff;
+  font-size: 2.2em;
+}
+
+.header-logo{
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-right: 12px;
+}
+
+.classifica-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 16px;
+  margin-bottom: 32px;
+}
+.classifica-table {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 600px;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+  margin-top: 18px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.10);
+  font-family: 'Segoe UI', Arial, sans-serif;
+  overflow: hidden;
+}
+.classifica-table th {
+  background: linear-gradient(90deg, #1976d2 0%, #2196f3 100%);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 12px 0;
+  border: none;
+  text-align: center;
+}
+.classifica-table td {
+  font-size: 1.05rem;
+  padding: 12px 8px;
+  background: #f8f8f8;
+  border-radius: 8px;
+  color: #333;
+  text-align: center;
+  border: none;
+}
+.classifica-table tr.primo td {
+  background: linear-gradient(90deg, #ffe082 0%, #fffde7 100%);
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(255,193,7,0.10);
+}
+.classifica-table tr.secondo td {
+  background: linear-gradient(90deg, #e0e0e0 0%, #f5f5f5 100%);
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(158,158,158,0.10);
+}
+.classifica-table tr.terzo td {
+  background: linear-gradient(90deg, #ffccbc 0%, #fff8e1 100%);
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(255,87,34,0.10);
+}
+.medaglia {
+  font-size: 1.7em;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+.medaglia-oro {
+  color: #FFD700;
+  filter: drop-shadow(0 0 4px #FFD700);
+}
+.medaglia-argento {
+  color: #C0C0C0;
+  filter: drop-shadow(0 0 4px #C0C0C0);
+}
+.medaglia-bronzo {
+  color: #CD7F32;
+  filter: drop-shadow(0 0 4px #CD7F32);
+}

@@ -1,0 +1,509 @@
+/* Spazio extra tra label e campo input prezzo massimo */
+.filter-group label[for="prezzoMax"],
+.filter-group label:has(+ input[name="prezzoMax"]) {
+  margin-bottom: 6px !important;
+  display: inline-block;
+}
+.filter-group input[name="prezzoMax"] {
+  margin-top: 6px !important;
+}
+
+/* Layout migliorato per i radio button */
+.radio-group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.radio-group label {
+  white-space: nowrap;
+  margin-right: 0;
+  display: inline-block;
+}
+
+/* Per dispositivi mobili */
+@media (max-width: 500px) {
+  .radio-group {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+/* --- MODERN FORM & TABLE STYLE --- */
+.filters-panel {
+  background: rgba(255,255,255,0.99);
+  border-radius: 14px;
+  box-shadow: 0 2px 12px 0 rgba(25, 118, 210, 0.10), 0 1.5px 8px 0 #1976d211;
+  padding-top: 5px; /* Ridotto da 32px a 20px */
+  padding-bottom: 24px;
+  padding-left: 24px;
+  padding-right: 24px;
+  min-width: 300px;
+  max-width: 310px;
+  width: 100%;
+  border: 1.2px solid #e3eaf7;
+  backdrop-filter: blur(1.5px) saturate(110%);
+  margin-bottom: 12px;
+  transition: box-shadow 0.18s, background 0.18s;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.media-spesa-card-offerte {
+  background: #f8fbff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px #1976d211;
+  padding: 18px 32px;
+  margin: 0 auto 24px auto;
+  max-width: 420px;
+  text-align: center;
+}
+.media-spesa-title {
+  font-size: 1.1em;
+  font-weight: 600;
+  color: #1976d2;
+  margin-bottom: 8px;
+}
+.media-spesa-value {
+  font-size: 1.5em;
+  font-weight: 700;
+  color: #388e3c;
+}
+
+.filter-group select,
+.filter-group input[type="number"] {
+  border-radius: 8px;
+  border: 1.5px solid #b3c6e6;
+  padding: 7px 12px;
+  font-size: 1em;
+  margin-top: 4px;
+  margin-bottom: 7px;
+  background: #f8fbff;
+  box-shadow: 0 2px 8px #1976d111;
+  transition: border 0.18s, box-shadow 0.18s;
+}
+.filter-group input[type="number"]:focus,
+.filter-group select:focus {
+  border-color: #1976d2;
+  box-shadow: 0 0 0 2px #1976d233, 0 2px 8px #43a04722;
+  outline: none;
+}
+.filter-group input[type="radio"],
+.filter-group input[type="checkbox"] {
+  accent-color: #1976d2;
+  box-shadow: 0 1px 4px #1976d111;
+  margin-right: 4px;
+}
+
+.radio-group label, .checkbox-group label {
+  margin-right: 16px;
+  font-weight: 400;
+  color: #333;
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 3px 8px;
+  transition: background 0.18s;
+}
+.radio-group label:hover, .checkbox-group label:hover {
+  background: #e3f2fd;
+}
+.btn-filtra {
+  background: linear-gradient(90deg, #1976d2 0%, #43a047 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 26px;
+  font-size: 1.08em;
+  font-weight: 600;
+  margin-top: 16px;
+  box-shadow: 0 2px 8px #1976d233;
+  cursor: pointer;
+  transition: background 0.18s, transform 0.15s, box-shadow 0.18s;
+}
+.btn-filtra:hover {
+  background: linear-gradient(90deg, #43a047 0%, #1976d2 100%);
+  transform: scale(1.04);
+  box-shadow: 0 4px 16px #43a04722;
+}
+
+.offers-table-panel {
+  background: rgba(255,255,255,0.97);
+  border-radius: 18px;
+  box-shadow: 0 4px 24px 0 rgba(25, 118, 210, 0.10), 0 1.5px 8px 0 #1976d211;
+  padding: 24px 18px 18px 18px;
+  margin-bottom: 18px;
+  border: 1.5px solid #e3eaf7;
+  backdrop-filter: blur(2px) saturate(120%);
+}
+
+.offerte-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: transparent;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: none;
+}
+.offerte-table th, .offerte-table td {
+  padding: 13px 16px;
+  text-align: left;
+  border-bottom: 1px solid #e3eaf7;
+  font-size: 1em;
+}
+.offerte-table th {
+  background: #e3f2fd;
+  font-weight: 700;
+  color: #1976d2;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  letter-spacing: 0.5px;
+}
+.offerte-table tr:last-child td {
+  border-bottom: none;
+}
+.offerte-table tr {
+  transition: background 0.15s;
+}
+.offerte-table tr:hover {
+  background: #f3f7ff;
+}
+.btn-attiva {
+  background: linear-gradient(90deg, #1976d2 0%, #43a047 100%);
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 7px 18px;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px #1976d233;
+  transition: background 0.18s, transform 0.15s, box-shadow 0.18s;
+}
+.btn-attiva:hover {
+  background: linear-gradient(90deg, #43a047 0%, #1976d2 100%);
+  transform: scale(1.04);
+  box-shadow: 0 4px 16px #43a04722;
+}
+
+/* Stile per pulsante "Attivata" */
+.btn-attiva.btn-attivata {
+  background: linear-gradient(90deg, #4caf50 0%, #81c784 100%);
+  cursor: pointer;
+  box-shadow: 0 2px 8px #4caf5033;
+}
+
+/* Stile per hover su pulsante attivata (mostra "Disattiva") */
+.btn-attiva.btn-hover-disattiva {
+  background: linear-gradient(90deg, #f44336 0%, #ff5722 100%);
+  transform: scale(1.04);
+  box-shadow: 0 4px 16px #f4433622;
+}
+
+.btn-annulla {
+  background: linear-gradient(90deg, #f44336 0%, #ff9800 100%);
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 7px 18px;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px #f4433633;
+  transition: background 0.18s, transform 0.15s, box-shadow 0.18s;
+}
+
+.btn-annulla:hover {
+  background: linear-gradient(90deg, #ff9800 0%, #f44336 100%);
+  transform: scale(1.04);
+  box-shadow: 0 4px 16px #f4433622;
+}
+.offerte-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.offerte-navbar {
+  width: 100vw;
+  left: 0;
+  top: 0;
+  position: fixed;
+  z-index: 1100;
+  background: linear-gradient(90deg, #1976d2 0%, #43a047 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 32px;
+  height: 64px;
+  box-shadow: 0 2px 8px rgba(25, 118, 210, 0.08);
+  font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+  gap: 32px;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.navbar-logo {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(100%);
+}
+
+.navbar-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  background: linear-gradient(90deg, #1976d2 30%, #43a047 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 8px #1976d233, 0 1px 0 #fff;
+  padding: 2px 10px;
+  border-radius: 6px;
+  transition: box-shadow 0.2s, background 0.2s, transform 0.18s;
+  display: inline-block;
+  box-shadow: 0 4px 16px #43a04744;
+  background: linear-gradient(90deg, #43a047 0%, #1976d2 100%);
+  transform: scale(1.04);
+  font-style: italic;
+}
+
+.header-spacer {
+  flex: 1 1 auto;
+}
+
+.username-display {
+  margin-right: 15px;
+  font-size: 1.2em;
+  opacity: 0.9;
+  font-weight: bold;
+  font-style: italic;
+  color: white;
+  text-shadow:
+    -1px -2px 0 #000000,
+     1px -2px 0 #000000,
+    -1px  2px 0 #000000,
+     1px  2px 0 #000000,
+    0px  2px 0 #000000,
+    1px  0px 0 #000000,
+    0px -2px 0 #000000,
+    -1px  0px 0 #000000;
+}
+
+/* Spazio per il contenuto sotto la navbar fissa */
+.sidenav-container {
+  margin-top: 64px;
+}
+/* Logout button in navbar top right */
+.logout-navbar-btn {
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 12px 0 rgba(25, 118, 210, 0.18), 0 0 0 0 #43a047;
+  transition: box-shadow 0.25s, transform 0.18s;
+  border: 2px solid #024d99;
+  padding: 2px;
+  width: 40px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logout-navbar-btn:hover {
+  box-shadow: 0 0px 12px 0 #babdba99, 0 0 100px 5px #f3f5f7cc;
+  transform: scale(1.12) rotate(-8deg);
+  border-color: #43a047;
+}
+.logout-navbar-btn .mat-icon {
+  background: linear-gradient(135deg, #1976d3 40%, #43a047 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 24px !important;
+  transition: filter 0.2s;
+  filter: drop-shadow(0 1px 2px #1976d2aa);
+}
+.logout-navbar-btn:hover .mat-icon {
+  filter: drop-shadow(0 2px 8px #43a047cc);
+}
+
+.checkbox-group.vertical label {
+  padding: 6px 0;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+.checkbox-group.vertical label:hover {
+  background: #f3f7ff;
+}
+.btn-filtra {
+  background: linear-gradient(90deg, #1976d2 0%, #2196f3 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 28px;
+  font-size: 1.1em;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 20px;
+  box-shadow: 0 2px 8px rgba(33,150,243,0.08);
+  transition: background 0.2s;
+}
+.btn-filtra:hover {
+  background: linear-gradient(90deg, #1565c0 0%, #1976d2 100%);
+}
+
+// Layout principale
+
+
+.dashboard-layout {
+  display: flex;
+  flex-direction: row;
+  gap: 32px;
+  max-width: 1100px;
+  padding: 10px 4px 4px 4px;
+}
+
+.media-spesa-card-offerte {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto 24px auto;
+}
+
+.main-panel {
+  display: flex;
+  gap: 32px;
+}
+
+.filter-group {
+  margin-bottom: 20px;
+}
+/* .radio-group è già definito sopra con grid */
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+.btn-filtra {
+  background: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 24px;
+  font-size: 1em;
+  cursor: pointer;
+  margin-top: 16px;
+}
+
+.main-panel {
+  flex: 3;
+  display: flex;
+  gap: 32px;
+}
+
+.offers-table-panel {
+  background: rgba(255,255,255,0.99);
+  border-radius: 12px;
+  box-shadow: 0 2px 12px 0 rgba(25, 118, 210, 0.10), 0 1.5px 8px 0 #1976d211;
+  padding: 10px 4px 4px 4px;
+  margin-bottom: 10px;
+  border: 1.2px solid #e3eaf7;
+  backdrop-filter: blur(1.5px) saturate(110%);
+}
+
+.offerte-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+  margin-bottom: 16px;
+}
+.offerte-table th, .offerte-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #f0f0f0;
+}
+.offerte-table th {
+  background: #f6f8fa;
+  font-weight: 600;
+}
+.offerte-table tr:last-child td {
+  border-bottom: none;
+}
+.btn-attiva {
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 18px;
+  font-size: 1em;
+  cursor: pointer;
+}
+.notifiche-panel {
+  margin: 18px 0 0 0;
+  color: #1976d2;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bell-icon {
+  font-size: 1.2em;
+}
+.suggestion-panel {
+  flex: 1;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+  padding: 24px 20px;
+  min-width: 260px;
+  margin-left: 8px;
+}
+.suggestion-panel h3 {
+  font-size: 1.2em;
+  margin-bottom: 12px;
+}
+.suggestion-card {
+  background: #f6fff6;
+  border-radius: 8px;
+  padding: 18px 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+.suggestion-offerta {
+  font-weight: bold;
+  font-size: 1.2em;
+  margin: 8px 0;
+}
+.suggestion-risparmio {
+  margin-top: 8px;
+  font-weight: 500;
+  color: #222;
+}
+.sidenav-container {
+  height: 100%;
+}
+.sidenav {
+  width: 250px;
+  background-color: #f5f5f5;
+}
+.pie-chart::after {
+  content: 'Status';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 11px;
+  font-weight: bold;
+  color: #333;
+  z-index: 1;
+  text-align: center;
+  line-height: 1.2;
+  white-space: pre;
+}
